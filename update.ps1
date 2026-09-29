@@ -131,7 +131,7 @@ function global:au_GetLatest {
     #Confirm that the served URL is actually for the intended version.
     $versionHistoryUri = 'https://www.foxit.com/pdf-reader/version-history.html'
     $versionHistoryPage = Invoke-WebRequest -Uri $versionHistoryUri -UserAgent $userAgent -UseBasicParsing
-    $softwareVersion = [version] [regex]::Matches($versionHistoryPage.Content, '(?i)<h3[^>]*>(Foxit Reader|Version) (.*)</h3>').Groups[2].Value
+    $softwareVersion = [version] [regex]::Match($versionHistoryPage.Content, '(?i)<h2\b[^>]*>\s*(?:Foxit Reader|Version)\s+([0-9]+(?:\.[0-9]+){2,3})\s*</h2>').Groups[1].Value
 
     $softwareVersionWithoutPatch = New-Object -TypeName System.Version -ArgumentList $softwareVersion.Major, $softwareVersion.Minor, $softwareVersion.Build
     
