@@ -2,7 +2,7 @@
 $toolsDir = "$(Split-Path -Parent $MyInvocation.MyCommand.Definition)"
 . $toolsDir\helpers.ps1
 
-[version] $softwareVersion = '2026.2.1.39815'
+[version] $softwareVersion = '2026.2.2.39862'
 $currentVersion = Get-CurrentVersion
 
 if ($currentVersion -gt $softwareVersion) {
@@ -14,11 +14,11 @@ if ($currentVersion -gt $softwareVersion) {
 $installationArgs = @{
     packageName    = $env:ChocolateyPackageName
     fileType       = 'EXE'
-    url            = 'https://cdn01.foxitsoftware.com/product/reader/desktop/win/2026.2.1/FoxitPDFReader202621_L10N_Setup_Prom_x86.exe'
-    url64bit       = 'https://cdn01.foxitsoftware.com/product/reader/desktop/win/2026.2.1/FoxitPDFReader202621_L10N_Setup_Prom_x64.exe'
-    checksum       = '28f1f17cf730252292e3808850971ca2af31883bec4d9e983bd57fa118ac6c9f'
+    url            = 'https://cdn01.foxitsoftware.com/product/reader/desktop/win/2026.2.2/FoxitPDFReader202622_L10N_Setup_Prom_x86.exe'
+    url64bit       = 'https://cdn01.foxitsoftware.com/product/reader/desktop/win/2026.2.2/FoxitPDFReader202622_L10N_Setup_Prom_x64.exe'
+    checksum       = 'fdf533da1117f3f3ab6f3369246509f0916eb4bda7ec9774d526dcae4e3014d3'
     checksumType   = 'sha256'
-    checksum64     = 'b5436a6c210c6a8b0120e7af7823bcd12747883ce6248dc6c21f5b8688413442'
+    checksum64     = '332c7be39cfaf394b1953071b63fa81e443fc9be23b245a30326d0b674e17932'
     checksumType64 = 'sha256'
     silentArgs     = "/quiet /log `"$($env:TEMP)\$($packageName).$($env:chocolateyPackageVersion).Install.log`""
     validExitCodes = @(0)
